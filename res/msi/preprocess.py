@@ -27,15 +27,15 @@ g_arpsystemcomponent = {
     },
     "Contact": {
         "msi": "ARPCONTACT",
-        "v": "https://helpdesk.console10.ru",
+        "v": "https://help10.ru",
     },
     "HelpLink": {
         "msi": "ARPHELPLINK",
-        "v": "https://helpdesk.console10.ru",
+        "v": "https://help10.ru",
     },
     "ReadMe": {
         "msi": "ARPREADME",
-        "v": "https://helpdesk.console10.ru",
+        "v": "https://help10.ru",
     },
 }
 
@@ -80,6 +80,13 @@ def make_parser():
     )
     parser.add_argument(
         "--revision-version", type=int, default=default_revision_version(), help="The revision version."
+    )
+    parser.add_argument(
+        "--display-name",
+        type=str,
+        default=None,
+        help="Имя на экране (ARP DisplayName, описание, строки wxl). По умолчанию — --app-name. "
+        "--app-name остаётся внутренним: exe, служба, папка, UpgradeCode.",
     )
     parser.add_argument(
         "-m",
@@ -159,7 +166,7 @@ def gen_pre_vars(args, dist_dir):
             f'{indent}<?define Version="{g_version}" ?>\n',
             f'{indent}<?define Manufacturer="{args.manufacturer}" ?>\n',
             f'{indent}<?define Product="{args.app_name}" ?>\n',
-            f'{indent}<?define Description="{args.app_name} Installer" ?>\n',
+            f'{indent}<?define Description="{args.display_name} Installer" ?>\n',
             f'{indent}<?define ProductLower="{args.app_name.lower()}" ?>\n',
             f'{indent}<?define RegKeyRoot=".$(var.ProductLower)" ?>\n',
             f'{indent}<?define RegKeyInstall="$(var.RegKeyRoot)\\Install" ?>\n',
@@ -311,7 +318,7 @@ def gen_custom_ARPSYSTEMCOMPONENT_True(args, dist_dir):
             f"{indent}<!--https://learn.microsoft.com/en-us/windows/win32/msi/property-reference-->\n"
         )
         lines_new.append(
-            f'{indent}<RegistryValue Type="string" Name="DisplayName" Value="{args.app_name}" />\n'
+            f'{indent}<RegistryValue Type="string" Name="DisplayName" Value="{args.display_name}" />\n'
         )
         lines_new.append(
             f'{indent}<RegistryValue Type="string" Name="DisplayIcon" Value="[INSTALLFOLDER_INNER]{args.app_name}.exe" />\n'
@@ -525,6 +532,8 @@ if __name__ == "__main__":
     args = parser.parse_args()
 
     app_name = args.app_name
+    if not args.display_name:
+        args.display_name = app_name
     dist_dir = Path(sys.argv[0]).parent.joinpath(args.dist_dir).resolve()
 
     if not prepare_resources():
@@ -533,7 +542,7 @@ if __name__ == "__main__":
     if not init_global_vars(dist_dir, app_name, args):
         sys.exit(-1)
 
-    update_license_file(app_name)
+    update_license_file(args.display_name)
 
     if not gen_pre_vars(args, dist_dir):
         sys.exit(-1)
@@ -556,5 +565,5 @@ if __name__ == "__main__":
     if not gen_custom_dialog_bitmaps():
         sys.exit(-1)
 
-    replace_app_name_in_langs(args.app_name)
+    replace_app_name_in_langs(args.display_name)
     replace_app_name_in_custom_actions(args.app_name)

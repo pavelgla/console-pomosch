@@ -1,5 +1,5 @@
 [Unit]
-Description=Консоль Помощь
+Description=Help10
 Requires=network.target
 After=systemd-user-sessions.service
 

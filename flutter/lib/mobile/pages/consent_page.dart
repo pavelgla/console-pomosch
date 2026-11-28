@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
-const kConsentPrivacyUrl = 'https://console10.ru/helpdesk/privacy';
-const kConsentTermsUrl = 'https://console10.ru/helpdesk/oferta';
+const kConsentPrivacyUrl = 'https://help10.ru/privacy';
+const kConsentTermsUrl = 'https://help10.ru/oferta';
 // Флаг хранится в локальных опциях клиента (main.dart), на сервер не уходит.
 const kConsentOptionKey = 'consent-accepted';
 
@@ -56,7 +56,7 @@ class _ConsentGateState extends State<ConsentGate> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const SizedBox(height: 24),
-              const Text('Консоль Помощь',
+              const Text('Help10',
                   style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold)),
               const SizedBox(height: 16),
               const Text(

@@ -1,5 +1,5 @@
 [Desktop Entry]
-Name=Консоль Помощь
+Name=Help10
 GenericName=Удалённая поддержка
 Comment=Удалённая поддержка
 Exec=consolehelp %u

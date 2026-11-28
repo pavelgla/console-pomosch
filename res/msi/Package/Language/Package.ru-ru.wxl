@@ -1,5 +1,5 @@
 <!--
-Русская локализация строк установщика «Консоль Помощь».
+Русская локализация строк установщика «Help10».
 Стандартные строки WiX-UI (Далее/Назад/Отмена/лицензия и т.д.) приходят из
 WixToolset.UI.wixext (культура ru-RU) автоматически. Здесь — только наши строки.
 -->
@@ -12,13 +12,13 @@ WixToolset.UI.wixext (культура ru-RU) автоматически. Зде
 	<!-- General strings -->
 	<String Id="DowngradeError" Value="Более новая версия [ProductName] уже установлена." />
 
-	<String Id="AR_Comment" Value="Консоль Помощь" />
+	<String Id="AR_Comment" Value="Help10" />
 
-	<String Id="F_App" Value="Консоль Помощь" />
-	<String Id="F_App_Desc" Value="Консоль Помощь — установка основных компонентов." />
+	<String Id="F_App" Value="Help10" />
+	<String Id="F_App_Desc" Value="Help10 — установка основных компонентов." />
 
-	<String Id="SC_Uninstall" Value="Удалить Консоль Помощь" />
-	<String Id="SC_Uninstall_Desc" Value="Удаление Консоль Помощь или её компонентов с компьютера" />
+	<String Id="SC_Uninstall" Value="Удалить Help10" />
+	<String Id="SC_Uninstall_Desc" Value="Удаление Help10 или её компонентов с компьютера" />
 
 	<!-- Client related strings -->
 	<String Id="F_Client" Value="Клиент" />
@@ -28,20 +28,20 @@ WixToolset.UI.wixext (культура ru-RU) автоматически. Зде
 	<String Id="F_LAVFilters" Value="Фильтры LAV" />
 	<String Id="F_LAVFilters_Desc" Value="Рекомендуемые DirectShow-фильтры для лучшего воспроизведения аудио и видео." />
 
-	<String Id="SC_Client" Value="Консоль Помощь" />
-	<String Id="SC_Client_Desc" Value="Запустить Консоль Помощь." />
+	<String Id="SC_Client" Value="Help10" />
+	<String Id="SC_Client_Desc" Value="Запустить Help10." />
 
-	<String Id="SC_Client_Tray" Value="Консоль Помощь (в трее)" />
-	<String Id="SC_Client_Tray_Desc" Value="Запустить Консоль Помощь в области уведомлений." />
+	<String Id="SC_Client_Tray" Value="Help10 (в трее)" />
+	<String Id="SC_Client_Tray_Desc" Value="Запустить Help10 в области уведомлений." />
 
 	<!-- Server related strings -->
 	<String Id="F_Server" Value="Сервер" />
-	<String Id="F_Server_Desc" Value="Серверная часть Консоль Помощь." />
+	<String Id="F_Server_Desc" Value="Серверная часть Help10." />
 	<String Id="F_Server_Plugins" Value="Плагины" />
 	<String Id="F_Server_Plugins_Desc" Value="Плагины для сервера." />
 
-	<String Id="Service_DisplayName" Value="Служба Консоль Помощь" />
-	<String Id="Service_Description" Value="Служба обеспечивает работу Консоль Помощь." />
+	<String Id="Service_DisplayName" Value="Служба Help10" />
+	<String Id="Service_Description" Value="Служба обеспечивает работу Help10." />
 
 	<!-- Launch Conditions -->
 	<String Id="LC_OS" Value="Для [ProductName] требуется Windows 7 / 2008 R2 или новее." />
@@ -53,6 +53,6 @@ WixToolset.UI.wixext (культура ru-RU) автоматически. Зде
 
 	<String Id="MyInstallDirDlgDesktopShortcuts" Value="Создать значок на рабочем столе" />
 	<String Id="MyInstallDirDlgStartMenuShortcuts" Value="Создать ярлыки в меню «Пуск»" />
-	<String Id="MyInstallDirDlgPrinter" Value="Установить принтер Консоль Помощь" />
+	<String Id="MyInstallDirDlgPrinter" Value="Установить принтер Help10" />
 
 </WixLocalization>

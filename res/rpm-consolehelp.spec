@@ -1,9 +1,9 @@
 Name:       consolehelp
 Version:    1.4.8
 Release:    0
-Summary:    Консоль Помощь — удалённая поддержка
+Summary:    Help10 — удалённая поддержка
 License:    AGPL-3.0
-URL:        https://helpdesk.console10.ru
+URL:        https://help10.ru
 Vendor:     Console LLC
 Requires:   gtk3 libxcb libXfixes alsa-lib libva pam gstreamer1-plugins-base
 Recommends: libayatana-appindicator-gtk3 libxdo
@@ -15,7 +15,7 @@ AutoReqProv: no
 # https://docs.fedoraproject.org/en-US/packaging-guidelines/Scriptlets/
 
 %description
-Клиент удалённой поддержки «Консоль Помощь».
+Клиент удалённой поддержки «Help10».
 
 %prep
 # исходников нет, пакуется готовый бандл

@@ -39,8 +39,8 @@ void main() {
     await tester.tap(find.text('Условия использования'));
 
     expect(opened, [
-      'https://console10.ru/helpdesk/privacy',
-      'https://console10.ru/helpdesk/oferta',
+      'https://help10.ru/privacy',
+      'https://help10.ru/oferta',
     ]);
   });
 
