@@ -3015,13 +3015,13 @@ String getWindowName({WindowType? overrideType}) {
     case WindowType.Main:
       return name;
     case WindowType.FileTransfer:
-      return "File Transfer - $name";
+      return "File Transfer - $kAppDisplayName";
     case WindowType.ViewCamera:
-      return "View Camera - $name";
+      return "View Camera - $kAppDisplayName";
     case WindowType.PortForward:
-      return "Port Forward - $name";
+      return "Port Forward - $kAppDisplayName";
     case WindowType.RemoteDesktop:
-      return "Remote Desktop - $name";
+      return "Remote Desktop - $kAppDisplayName";
     default:
       break;
   }
@@ -3713,12 +3713,12 @@ Widget loadPowered(BuildContext context) {
     cursor: SystemMouseCursors.click,
     child: GestureDetector(
       onTap: () {
-        launchUrl(Uri.parse('https://helpdesk.console10.ru'));
+        launchUrl(Uri.parse('https://help10.ru'));
       },
       child: Opacity(
           opacity: 0.5,
           child: Text(
-            'Консоль Помощь',
+            kAppDisplayName,
             overflow: TextOverflow.clip,
             style: Theme.of(context)
                 .textTheme
@@ -4152,6 +4152,9 @@ List<String> getPrinterNames() {
     return [];
   }
 }
+
+/// Имя продукта на экране. `appName` (APP_NAME «ConsoleHelp») — внутренний идентификатор: окно ОС, принтер.
+const kAppDisplayName = 'Help10';
 
 String _appName = '';
 String get appName {

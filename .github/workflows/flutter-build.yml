@@ -363,7 +363,7 @@ jobs:
           pushd ./res/msi
           # MSI ждёт exe с именем $(Product).exe = ConsoleHelp.exe; flutter собирает rustdesk.exe → переименуем
           if (Test-Path ../../rustdesk/rustdesk.exe) { Move-Item -Force ../../rustdesk/rustdesk.exe ../../rustdesk/ConsoleHelp.exe }
-          python preprocess.py --arp --app-name "ConsoleHelp" --manufacturer "Console10" -d ../../rustdesk
+          python preprocess.py --arp --app-name "ConsoleHelp" --display-name "Help10" --manufacturer "Console10" -d ../../rustdesk
           nuget restore msi.sln
           $msiPlatform = if ('${{ matrix.job.arch }}' -eq 'aarch64') { 'ARM64' } else { 'x64' }
           msbuild msi.sln -p:Configuration=Release -p:Platform=$msiPlatform /p:TargetVersion=Windows10
@@ -567,7 +567,7 @@ jobs:
             }
           - {
               target: aarch64-apple-darwin,
-              os: macos-14,
+              os: macos-15, # macos-14 снят GitHub (ночные с 22.11 отменялись: «configuration not supported»)
               # extra-build-args: "--disable-flutter-texture-render", # disable this for mac, because we see a lot of users reporting flickering both on arm and x64, and we can not confirm if texture rendering has better performance if htere is no vram, https://github.com/rustdesk/rustdesk/issues/6296
               extra-build-args: "--screencapturekit",
               arch: aarch64,

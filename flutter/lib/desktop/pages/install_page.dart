@@ -187,9 +187,9 @@ class _InstallPageBodyState extends State<_InstallPageBody>
                           InkWell(
                             hoverColor: Colors.transparent,
                             onTap: () => launchUrlString(
-                                'https://helpdesk.console10.ru/privacy'),
+                                'https://help10.ru/privacy'),
                             child: Tooltip(
-                              message: 'https://helpdesk.console10.ru/privacy',
+                              message: 'https://help10.ru/privacy',
                               child: Row(children: [
                                 Icon(Icons.launch_outlined, size: 16)
                                     .marginOnly(right: 5),

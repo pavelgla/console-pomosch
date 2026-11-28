@@ -1000,6 +1000,15 @@ pub async fn do_check_software_update() -> hbb_common::ResultType<()> {
     Ok(())
 }
 
+/// Имя продукта на экране (Help10). `APP_NAME` («ConsoleHelp») остаётся внутренним идентификатором:
+/// каталог конфига, служба, пути, поиск окна — его не трогать.
+pub const DISPLAY_NAME: &str = "Help10";
+
+#[inline]
+pub fn get_display_name() -> String {
+    DISPLAY_NAME.to_owned()
+}
+
 #[inline]
 pub fn get_app_name() -> String {
     hbb_common::config::APP_NAME.read().unwrap().clone()

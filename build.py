@@ -299,7 +299,7 @@ Priority: optional
 Version: %s
 Architecture: %s
 Maintainer: Console10 <info@console10.ru>
-Homepage: https://helpdesk.console10.ru
+Homepage: https://help10.ru
 Depends: libgtk-3-0t64 | libgtk-3-0, libxcb-randr0, libxdo3 | libxdo4, libxfixes3, libxcb-shape0, libxcb-xfixes0, libasound2t64 | libasound2, libsystemd0, curl, libva2, libva-drm2, libva-x11-2, libgstreamer-plugins-base1.0-0, libpam0g, gstreamer1.0-pipewire%s
 Recommends: libayatana-appindicator3-1
 Description: A remote control software.
@@ -420,7 +420,7 @@ def build_flutter_dmg(version, features):
     system2('cp -rf ../target/release/service ./build/macos/Build/Products/Release/ConsoleHelp.app/Contents/MacOS/')
     '''
     system2(
-        "create-dmg --volname \"ConsoleHelp Installer\" --window-pos 200 120 --window-size 800 400 --icon-size 100 --app-drop-link 600 185 --icon ConsoleHelp.app 200 190 --hide-extension ConsoleHelp.app consolehelp.dmg ./build/macos/Build/Products/Release/ConsoleHelp.app")
+        "create-dmg --volname \"Help10 Installer\" --window-pos 200 120 --window-size 800 400 --icon-size 100 --app-drop-link 600 185 --icon ConsoleHelp.app 200 190 --hide-extension ConsoleHelp.app consolehelp.dmg ./build/macos/Build/Products/Release/ConsoleHelp.app")
     os.rename("consolehelp.dmg", f"../rustdesk-{version}.dmg")
     '''
     os.chdir("..")

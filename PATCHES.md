@@ -158,3 +158,35 @@
   `plutil -lint` недоступен на Linux (нет macOS-инструментов); проверена балансировка скобок
   файла и однократное появление обеих новых записей в ожидаемых секциях — строгий линт переносится
   на CI-прогон сборки (`ios-build.yml`).
+
+## w-help10 Ф2 (29.11.2026) — клиент Help10 1.4.8-15
+
+Спека `~/projects/helpdesk/docs/superpowers/specs/2026-11-19-help10-design.md` (§Ф2 и «Дополнение 29.11.2026»),
+тест `~/projects/helpdesk/tests/t77-help10-client.sh`. Внутренний `APP_NAME` = `ConsoleHelp` не тронут.
+
+- **Адреса** (`libs/hbb_common` коммит `035331c`, `src/config.rs`): `RENDEZVOUS_SERVERS = ["rs.help10.ru"]`,
+  `API_SERVER = "https://api.help10.ru"`, `RS_PUB_KEY` прежний.
+- **Отображаемое имя.** `src/common.rs`: `DISPLAY_NAME = "Help10"`, `get_display_name()`. `src/lang.rs` подставляет
+  его вместо `get_app_name()`. `src/tray.rs` (подсказка трея) и `src/platform/delegate.rs` («Quit …») тоже переведены на него.
+  `src/lang/*.rs` (50 файлов, 189 строк): «Консоль Помощь» и «ConsoleHelp» → «Help10».
+- **Flutter.** `common.dart`: `kAppDisplayName = 'Help10'`. На него переведены заголовки дочерних окон в `getWindowName()`
+  (главное окно ОС осталось `APP_NAME`, по нему `FindWindowW`), `main.dart` (заголовок MaterialApp),
+  `home_page.dart`, `tabbar_widget.dart`, `update_progress.dart`, «новая версия» в `desktop_home_page.dart` и подпись
+  в `common.dart`. Ссылки `helpdesk.console10.ru` и `console10.ru/helpdesk/*` → `help10.ru` в `connection_page`
+  (desktop/mobile), `desktop_setting_page`, `install_page`, `settings_page`, `consent_page` и `test/consent_gate_test.dart`.
+  Имя принтера (`appName`) не менялось.
+- **Android.** `AndroidManifest.xml`: label «Help10» и «Help10 — ввод». `strings.xml`: `app_name` и описание службы
+  доступности. `MainService.kt`: заголовок уведомления и имя канала (id канала `RustDesk` прежний).
+  `BootReceiver.kt`: тост. `pubspec.yaml`: `1.4.8+67` (versionCode 66 → 67), description.
+- **iOS / macOS.** `ios/Runner/Info.plist`: `CFBundleDisplayName` и `CFBundleName` = Help10. `macos/Runner/Info.plist`:
+  добавлен `CFBundleDisplayName` = Help10, `CFBundleName` остался `$(PRODUCT_NAME)` = ConsoleHelp. `build.py`: volname
+  dmg «Help10 Installer», deb `Homepage: https://help10.ru`.
+- **Windows.** `Runner.rc`: ProductName и FileDescription. `res/msi/preprocess.py`: новый параметр `--display-name`
+  (ARP DisplayName, Description, лицензия, строки wxl). `--app-name` по-прежнему задаёт exe, службу, папку и UpgradeCode;
+  `replace_app_name_in_custom_actions` идёт от него же. ARP-ссылки → help10.ru. `flutter-build.yml` передаёт
+  `--display-name "Help10"`. `Package.ru-ru.wxl` и `License.rtf`: имя и сайт.
+- **Linux.** `res/consolehelp*.desktop` и `consolehelp.service` (Name/Description), `rpm-consolehelp.spec` (Summary, URL,
+  описание), `libs/portable/Cargo.toml`.
+- `res/macos/smoke.sh`: `HOST=rs.help10.ru`.
+- **Известные ограничения:** заголовок главного окна в панели задач, `/Applications/ConsoleHelp.app` и заголовки
+  диалогов MSI (`Package Name`) остаются ConsoleHelp.

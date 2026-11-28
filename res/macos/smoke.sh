@@ -5,14 +5,14 @@
 #
 # 1) Gatekeeper принимает приложение как нотаризованное — та же оценка, что при двойном клике;
 # 2) тикет нотаризации пришит к dmg (работает без сети);
-# 3) клиент под hardened runtime стартует, не падает и регистрируется на rs.console10.ru.
+# 3) клиент под hardened runtime стартует, не падает и регистрируется на rs.help10.ru.
 #    Доказательство регистрации — key_confirmed = true в конфиге: клиент пишет его только по
 #    RegisterPkResponse OK от hbbs. keep_alive в ответ наш hbbs 1.1.16 не кладёт (16.10, run 38930813170).
 # Права TCC (запись экрана, универсальный доступ) раннеру не выдать — управление не проверяется.
 set -euo pipefail
 
 DMG="$1"
-HOST="rs.console10.ru"
+HOST="rs.help10.ru"
 MNT=$(mktemp -d)
 LOGDIR="$HOME/Library/Logs/ConsoleHelp"
 PID=""
